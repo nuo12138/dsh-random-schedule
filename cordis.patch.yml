@@ -1,0 +1,9 @@
+# dsh-random-schedule Cordis profile bundle patch.
+# Mounted automatically when installed via `dsh plugin add`.
+- insert:
+    - id: dsh-random-schedule
+      name: dsh-random-schedule
+      config:
+        apiPrefix: /api/random-schedule
+        autoStart: true
+        registerAgentTools: true

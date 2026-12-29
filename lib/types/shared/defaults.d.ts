@@ -1,0 +1,15 @@
+import type { AgentTaskTarget, CommandTaskTarget, IntervalScheduleRule, JitterScheduleRule, RandomScheduleGlobalConfig, ScheduleRule, TaskTarget, Weekday, WindowScheduleRule } from './types.js';
+export declare function detectLocalTimezone(): string;
+export declare function createDefaultGlobalConfig(): RandomScheduleGlobalConfig;
+export declare function mergeGlobalConfig(raw?: Partial<RandomScheduleGlobalConfig> | null): RandomScheduleGlobalConfig;
+export declare function createDefaultWindowRule(): WindowScheduleRule;
+export declare function createDefaultIntervalRule(): IntervalScheduleRule;
+export declare function createDefaultJitterRule(): JitterScheduleRule;
+export declare function createDefaultAgentTarget(defaultWorkspace?: string, defaultPreset?: string): AgentTaskTarget;
+export declare function createDefaultCommandTarget(defaultWorkspace?: string): CommandTaskTarget;
+export declare function clampInt(value: unknown, min: number, max: number, fallback: number): number;
+export declare function normalizeWeekdays(days: unknown): Weekday[];
+export declare function formatWeekdays(days: Weekday[], lang?: 'zh' | 'en'): string;
+export declare function formatDurationCompact(seconds: number, lang?: 'zh' | 'en'): string;
+export declare function describeScheduleRule(rule: ScheduleRule, lang?: 'zh' | 'en'): string;
+export declare function sanitizeTarget(raw: TaskTarget): TaskTarget;
