@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { clampInt, normalizeWeekdays } from '../shared/defaults.js';
+import { clampInt, DEFAULT_TIMEZONE, normalizeWeekdays } from '../shared/defaults.js';
 import type {
   IntervalScheduleRule,
   JitterScheduleRule,
@@ -82,13 +82,7 @@ export function isValidTimezone(tz: string): boolean {
 
 export function resolveTimezone(tz?: string): string {
   if (tz && isValidTimezone(tz.trim())) return tz.trim();
-  try {
-    const local = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (local && isValidTimezone(local)) return local;
-  } catch {
-    // fallback
-  }
-  return 'UTC';
+  return DEFAULT_TIMEZONE;
 }
 
 export function parseTimeOfDay(value: string): TimeOfDay {

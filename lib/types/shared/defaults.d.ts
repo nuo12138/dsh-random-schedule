@@ -1,4 +1,5 @@
 import type { AgentTaskTarget, CommandTaskTarget, IntervalScheduleRule, JitterScheduleRule, RandomScheduleGlobalConfig, ScheduleRule, TaskTarget, Weekday, WindowScheduleRule } from './types.js';
+export declare const DEFAULT_TIMEZONE = "Asia/Shanghai";
 export declare function detectLocalTimezone(): string;
 export declare function createDefaultGlobalConfig(): RandomScheduleGlobalConfig;
 export declare function mergeGlobalConfig(raw?: Partial<RandomScheduleGlobalConfig> | null): RandomScheduleGlobalConfig;

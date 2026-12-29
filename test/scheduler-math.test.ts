@@ -4,8 +4,10 @@ import {
   computeNextRun,
   getZonedDateParts,
   previewUpcomingRuns,
+  resolveTimezone,
   zonedToUtcMs,
 } from '../src/core/scheduler-math.js';
+import { createDefaultGlobalConfig, DEFAULT_TIMEZONE } from '../src/shared/defaults.js';
 import type {
   IntervalScheduleRule,
   JitterScheduleRule,
@@ -20,6 +22,14 @@ function makeSeqRng(values: number[]) {
     return v;
   };
 }
+
+test('default timezone is Asia/Shanghai across config and resolver', () => {
+  assert.equal(DEFAULT_TIMEZONE, 'Asia/Shanghai');
+  assert.equal(createDefaultGlobalConfig().defaultTimezone, 'Asia/Shanghai');
+  assert.equal(resolveTimezone(undefined), 'Asia/Shanghai');
+  assert.equal(resolveTimezone('Invalid/Zone'), 'Asia/Shanghai');
+  assert.equal(resolveTimezone('UTC'), 'UTC');
+});
 
 test('zonedToUtcMs and getZonedDateParts round-trip cleanly in Asia/Shanghai and UTC', () => {
   const shMs = zonedToUtcMs(2026, 12, 29, 9, 30, 0, 'Asia/Shanghai');

@@ -10,18 +10,16 @@ import type {
   WindowScheduleRule,
 } from './types.js';
 
+export const DEFAULT_TIMEZONE = 'Asia/Shanghai';
+
 export function detectLocalTimezone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-  } catch {
-    return 'UTC';
-  }
+  return DEFAULT_TIMEZONE;
 }
 
 export function createDefaultGlobalConfig(): RandomScheduleGlobalConfig {
   return {
     paused: false,
-    defaultTimezone: detectLocalTimezone(),
+    defaultTimezone: DEFAULT_TIMEZONE,
     defaultWorkspace: '',
     defaultPreset: '',
     maxConcurrentRuns: 3,

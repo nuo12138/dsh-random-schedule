@@ -5,8 +5,8 @@ import {
   createDefaultIntervalRule,
   createDefaultJitterRule,
   createDefaultWindowRule,
+  DEFAULT_TIMEZONE,
   describeScheduleRule,
-  detectLocalTimezone,
   formatDurationCompact,
 } from '../shared/defaults.js';
 import type {
@@ -350,7 +350,7 @@ function formatDateTime(ts?: number, timezone?: string): string {
   if (!ts) return '—';
   try {
     return new Intl.DateTimeFormat('zh-CN', {
-      timeZone: timezone || undefined,
+      timeZone: timezone || DEFAULT_TIMEZONE,
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
@@ -419,7 +419,7 @@ function createBlankDraft(config?: RandomScheduleGlobalConfig): EditorDraft {
     name: '',
     description: '',
     enabled: true,
-    timezone: config?.defaultTimezone || detectLocalTimezone(),
+    timezone: config?.defaultTimezone || DEFAULT_TIMEZONE,
     misfirePolicy: 'skip',
     maxRuns: 0,
     schedule: createDefaultWindowRule(),
@@ -552,7 +552,7 @@ function RandomSchedulePanel({ connection, fullPage }: PanelProps) {
         name: draft.name.trim(),
         description: draft.description.trim() || undefined,
         enabled: draft.enabled,
-        timezone: draft.timezone.trim() || detectLocalTimezone(),
+        timezone: draft.timezone.trim() || DEFAULT_TIMEZONE,
         schedule: draft.schedule,
         target: draft.target,
         misfirePolicy: draft.misfirePolicy,
