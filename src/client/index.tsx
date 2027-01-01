@@ -33,8 +33,8 @@ const PANEL_ID = 'random-schedule';
 const STYLE_ID = 'dsh-random-schedule/ui.css';
 
 const zh = {
-  nav: '随机定时',
-  title: '随机定时任务调度器 (dsh-random-schedule)',
+  nav: '随机定时任务',
+  title: '随机定时任务',
   subtitle: '支持时段窗口随机、随机间隔循环、基准时间抖动；自动触发 DSH Agent 或本地命令',
 };
 

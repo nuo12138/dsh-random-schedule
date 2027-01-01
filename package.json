@@ -1,6 +1,6 @@
 {
   "name": "dsh-random-schedule",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Randomized scheduled task plugin for DeepSeek Harness (random time windows, random intervals, base-time jitter, Agent Prompt & local Shell execution, Web/Desktop UI & Agent tools)",
   "license": "MIT",
   "homepage": "https://github.com/nuo12138/dsh-random-schedule#readme",
